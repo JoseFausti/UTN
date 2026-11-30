@@ -1,0 +1,212 @@
+/* 📦 CONTENEDOR PRINCIPAL DEL CARRUSEL */
+.productCardWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 93vw;
+}
+
+/* 🧱 TRACK DEL CARRUSEL */
+.productCard {
+  overflow: hidden;
+  /* Oculta overflow al hacer slide */
+  width: 100%;
+  max-width: 1200px;
+  padding: 1rem 2rem;
+}
+
+.productTrack {
+  display: flex;
+  gap: 16px;
+  /* Este valor debe coincidir con el usado en JS */
+  transition: transform 0.5s ease-out;
+}
+
+/* 🎴 TARJETA INDIVIDUAL DE PRODUCTO */
+.productCardItem {
+  position: relative;
+  flex: 0 0 auto;
+  width: 250px;
+  min-height: 300px; /* 🔼 Aumenta la altura mínima */
+  padding: 0.95rem;
+  padding-top: 0;
+  background-color: #fff;
+  border: 1px solid #ffffff;
+  border-radius: 1px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.179);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.productCardItem:hover {
+  border: 1px solid #000;
+}
+
+/* 🖼 IMAGEN DEL PRODUCTO */
+.productCardItem img {
+  width: calc(100% + 2rem);
+  /* para sobresalir del padding izquierdo y derecho (1rem + 1rem) */
+  height: auto;
+  /* altura fija o la que prefieras */
+  object-fit: cover;
+  margin-left: -1rem;
+  /* corrige para alinear a borde izquierdo */
+  margin-right: -1rem;
+  /* corrige para alinear a borde derecho */
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-radius: 0;
+  display: block;
+}
+
+/* 🔽 BOTONES DE NAVEGACIÓN */
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  color: #000;
+  padding: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.leftButton {
+  background-color: #1616164d;
+  left: 0.5rem;
+}
+
+.rightButton {
+  background-color: #8686864d;
+  right: 0.5rem;
+}
+
+/* ℹ️ INFORMACIÓN DEL PRODUCTO */
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* 🏷️ NOMBRE DEL PRODUCTO + % */
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.name {
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.discountTag {
+  color: red;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* 💰 PRECIOS */
+.price {
+  font-weight: bold;
+  color: #000;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.oldPrice {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.discountPrice {
+  color: red;
+  font-weight: bold;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ❗ OPCIONAL: DESCUENTO COMO TEXTO INDEPENDIENTE (puede eliminarse si no se usa) */
+.discount {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #D32F2F;
+  margin: 0;
+}
+
+/* 🔗 BOTÓN "READ MORE" */
+.readMore {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  padding: 0;
+  white-space: nowrap;
+}
+
+
+.readMore:hover {
+  color: #333;
+}
+
+/* 📱 RESPONSIVE: AJUSTES PARA DISPOSITIVOS MÓVILES */
+@media (max-width: 768px) {
+  .productCardItem {
+    width: 180px;
+    padding: 0.75rem;
+  }
+
+  .productCardItem img {
+    height: 180px;
+  }
+
+  .navButton {
+    display: none;
+    /* Opcional: ocultar navegación en mobile */
+  }
+}
+
+.seeMoreCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #f2f2f2;
+  border: 1px dashed #ccc;
+  color: #333;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.seeMoreCard:hover {
+  background-color: #e0e0e0;
+}
+
+.seeMoreContent {
+  padding: 20px;
+}

@@ -1,0 +1,241 @@
+/* 🌐 Layout general de la vista de productos */
+.wrapper {
+  background-color: #f6f6f6;
+  min-height: 100vh;
+  width: 100%;
+  color: black;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.title {
+  text-align: start;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.sortContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  /* Hace que el ancho se adapte al contenido */
+  width: fit-content;
+  /* o: width: auto; */
+  max-width: 800px;
+  /* opcional: límite superior */
+
+  /* Empuja el contenedor hacia la derecha */
+  margin-left: auto;
+
+  padding: 1rem;
+  border: 1px solid black;
+  background-color: transparent;
+  border-radius: 0;
+  flex-wrap: wrap;
+  transform: translateY(-100%);
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dropdownGroup {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.selectSort {
+  /* Ancho fijo */
+  width: 150px;
+  padding: 0.5rem 1rem;
+  border: 1px solid black;
+  background-color: transparent;
+  color: black;
+  font-size: 0.9rem;
+  border-radius: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.selectSort:focus {
+  outline: 1px solid black;
+}
+
+.label {
+  font-weight: 600;
+  color: black;
+}
+
+
+/* 🧱 Grid responsive de productos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 🃏 Tarjeta individual del producto */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 0.2rem;
+  overflow: hidden;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  border: 1px solid black;
+}
+
+/* 🖼 Contenedor de imagen del producto */
+.imageContainer {
+  width: calc(100% + 2rem);
+  /* para sobresalir del padding izquierdo y derecho (1rem + 1rem) */
+  height: auto;
+  /* altura fija o la que prefieras */
+  object-fit: cover;
+  margin-left: -1rem;
+  /* corrige para alinear a borde izquierdo */
+  margin-right: -1rem;
+  /* corrige para alinear a borde derecho */
+  margin-top: -15px;
+  border-radius: 0;
+  display: block;
+}
+
+.image {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ℹ️ Información del producto (nombre, precio, etc.) */
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.name {
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.price {
+  color: #000000;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.oldPrice {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.discountPrice {
+  color: red;
+  font-weight: bold;
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.discountTag {
+  color: red;
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #000;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+}
+
+/* 🔗 Botón "Read More" */
+.readMore {
+  background: none;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.readMore:hover {
+  color: #1f1f1f;
+}
+
+/* 📦 Botón de "Ver más productos" */
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.loadMoreButton {
+  background-color: black;
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.loadMoreButton:hover {
+  background-color: #333;
+}
