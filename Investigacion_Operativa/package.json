@@ -1,0 +1,23 @@
+{
+  "name": "investigacion_opertativa",
+  "version": "1.0.0",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoseFausti/Investigacion_Operativa.git"
+  },
+  "author": "JoseFausti",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JoseFausti/Investigacion_Operativa/issues"
+  },
+  "homepage": "https://github.com/JoseFausti/Investigacion_Operativa#readme",
+  "description": "",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
